@@ -1,5 +1,5 @@
 import { Route, Routes, Navigate } from 'react-router-dom'
-import NavBar from './components/NavBar'
+import NavBar from './components/general/NavBar'
 import Dashboard from './pages/Dashboard'
 import Contacts from './pages/Contacts'
 import Deals from './pages/Deals'
