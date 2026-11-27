@@ -9,9 +9,11 @@ export type Company = {
 export type Contact = {
     id: number;
     name: string;
+    role: string;
     email: string;
     phone: string;
     company_id: number;
 }
+
 
 export type CompanyWithContacts = Company & { contacts: Contact[] }

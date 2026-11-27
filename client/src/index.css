@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* App-wide defaults: page background, text color and heading scale. */
 @layer base {
   body {
     @apply bg-slate-50 text-slate-800 antialiased;

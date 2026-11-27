@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom'
 
-// Same style for every link: highlighted when it points to the current page.
 function linkClass({ isActive }: { isActive: boolean }) {
     return isActive ? 'font-semibold text-blue-600' : 'text-slate-600 hover:text-blue-600'
 }
