@@ -15,5 +15,6 @@ export type Contact = {
     company_id: number;
 }
 
+export type ContactWithCompany = Contact & {company: Company}
 
 export type CompanyWithContacts = Company & { contacts: Contact[] }
