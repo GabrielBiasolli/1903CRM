@@ -1,8 +1,25 @@
-export default function Contacts() {
-    return (
-        <div className="space-y-2">
-            <h1>Contacts Page</h1>
-            <p className="text-slate-600">This is the contacts page.</p>
-        </div>
-    );
+import { listContacts } from '../services/contactService';
+import React from 'react';
+import ShowContacts from '../components/Contacts/ShowContacts';
+import type { ContactWithCompany } from '../types/crm';
+
+export default function Contacts(){
+    const [contacts, setContacts] = React.useState<ContactWithCompany[]>([]);
+
+    React.useEffect(() => {
+            async function fetchContacts() {
+                let mock = await listContacts();
+                setContacts(mock);
+            }
+            fetchContacts();
+        }, []);
+
+    return <div className='space-y-4'>
+        <h1>Contacts page</h1>
+        <ShowContacts clist={contacts}></ShowContacts>
+    </div>
 }
+
+
+
+

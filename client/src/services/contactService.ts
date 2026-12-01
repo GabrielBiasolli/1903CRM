@@ -19,3 +19,18 @@ export async function listContacts(): Promise<ContactWithCompany[]> {
         return {...contact, company};
     })
 }
+
+
+export async function updateContactNotes(id: number, notes: string): Promise<ContactWithCompany> {
+    await delay(MOCK_LATENCY_MS)
+    const contact = contacts.find((c) => c.id === id);
+    if (!contact){
+        throw new Error(`Contact ${id} not found`)
+    }
+    contact.notes = notes;
+    const company = companies.find((c) => c.id === contact.company_id);
+    if (!company){
+        throw new Error(`Company not found for contact id ${contact.id}`);
+    }
+    return { ...contact, company }
+}

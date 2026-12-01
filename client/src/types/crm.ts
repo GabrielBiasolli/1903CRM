@@ -13,6 +13,7 @@ export type Contact = {
     email: string;
     phone: string;
     company_id: number;
+    notes: string;
 }
 
 export type ContactWithCompany = Contact & {company: Company}
