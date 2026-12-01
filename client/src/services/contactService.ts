@@ -8,16 +8,18 @@ const companies: Company[] = companiesData
 const MOCK_LATENCY_MS = 400
 
 
+function withCompany(contact: Contact): ContactWithCompany {
+    const company = companies.find((c) => c.id === contact.company_id);
+    if (!company){
+        throw new Error(`Company not found for contact id ${contact.id}`);
+    }
+    return {...contact, company};
+}
+
+
 export async function listContacts(): Promise<ContactWithCompany[]> {
     await delay(MOCK_LATENCY_MS);
-
-    return contacts.map((contact) => {
-        const company = companies.find((c) => c.id === contact.company_id)
-        if (!company){
-            throw new Error(`Company not found for contact id ${contact.id}`);
-        }
-        return {...contact, company};
-    })
+    return contacts.map(withCompany);
 }
 
 
@@ -28,9 +30,14 @@ export async function updateContactNotes(id: number, notes: string): Promise<Con
         throw new Error(`Contact ${id} not found`)
     }
     contact.notes = notes;
-    const company = companies.find((c) => c.id === contact.company_id);
-    if (!company){
-        throw new Error(`Company not found for contact id ${contact.id}`);
+    return withCompany(contact);
+}
+
+export async function getContactById(id: number): Promise<ContactWithCompany> {
+    await delay(MOCK_LATENCY_MS)
+    const contact = contacts.find((c) => c.id === id);
+    if (!contact){
+        throw new Error(`Contact ${id} not found`)
     }
-    return { ...contact, company }
+    return withCompany(contact);
 }
