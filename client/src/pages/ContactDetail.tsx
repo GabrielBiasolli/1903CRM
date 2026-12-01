@@ -1,5 +1,5 @@
 import React from 'react';
-import { listContacts, updateContactNotes } from '../services/contactService';
+import { getContactById, updateContactNotes } from '../services/contactService';
 import type { ContactWithCompany } from '../types/crm';
 import { Link, useParams } from 'react-router-dom';
 import NotFound from './NotFound';
@@ -19,14 +19,14 @@ export default function ContactDetail() {
         async function fetchContact() {
             setContact(null);
             setNotFound(false);
-            const list = await listContacts();
-            const found = list.find((c) => c.id === id);
-            if (!found){
-                setNotFound(true);
-                return
-            }
+            try{
+            const found = await getContactById(id);
             setContact(found);
             setNotes(found.notes);
+            }catch{
+                setNotFound(true);
+            }
+            
         }
         fetchContact();
     }, [id]);
