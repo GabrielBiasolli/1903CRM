@@ -2,7 +2,7 @@ import {listCompanies} from '../services/companyService';
 import type { Company } from '../types/crm';
 import React from 'react';
 import NewCompany from '../components/Companies/NewCompany';
-import ShowCompany from '../components/Companies/ShowCompany';
+import ShowCompany from '../components/Companies/ShowCompanies';
 
 
 

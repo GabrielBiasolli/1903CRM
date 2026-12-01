@@ -3,7 +3,7 @@ import { listCompanies, getCompanyWithContacts, updateCompanyNotes } from '../se
 import type { Company, Contact } from '../types/crm';
 import { useParams } from 'react-router-dom';
 import NotFound from './NotFound';
-import ShowContacts from '../components/Companies/ShowContacts';
+import ShowCompContacts from '../components/Companies/ShowCompContacts';
 
 
 
@@ -98,7 +98,7 @@ export default function CompanyDetail() {
                     {showContacts && contacts.length > 0 && (
                 <div className="space-y-2">
                     <h3>Contacts</h3>
-                    <ShowContacts clist={contacts} />
+                    <ShowCompContacts clist={contacts} />
                 </div>
             )}
         </div>
