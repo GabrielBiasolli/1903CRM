@@ -3,27 +3,8 @@ import { listCompanies, getCompanyWithContacts, updateCompanyNotes } from '../se
 import type { Company, Contact } from '../types/crm';
 import { useParams } from 'react-router-dom';
 import NotFound from './NotFound';
+import ShowCompContacts from '../components/Companies/ShowCompContacts';
 
-function ShowContacts(props: { clist: Contact[] }) {
-    return (
-        <table className="w-full border-collapse overflow-hidden rounded-lg bg-white text-left text-sm shadow-sm">
-            <thead className="bg-slate-100 text-slate-600">
-                <tr>
-                    <th className="px-4 py-3 font-medium">Name</th>
-                    <th className="px-4 py-3 font-medium">Email</th>
-                </tr>
-            </thead>
-            <tbody>
-                {props.clist.map((contact) => (
-                    <tr key={contact.id} className="border-t border-slate-200">
-                        <td className="px-4 py-3">{contact.name}</td>
-                        <td className="px-4 py-3">{contact.email}</td>
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-    );
-}
 
 
 export default function CompanyDetail() {
@@ -117,7 +98,7 @@ export default function CompanyDetail() {
                     {showContacts && contacts.length > 0 && (
                 <div className="space-y-2">
                     <h3>Contacts</h3>
-                    <ShowContacts clist={contacts} />
+                    <ShowCompContacts clist={contacts} />
                 </div>
             )}
         </div>
