@@ -13,7 +13,14 @@ export default function ShowCompContacts(props: { clist: Contact[] }) {
             <tbody>
                 {props.clist.map((contact) => (
                     <tr key={contact.id} className="border-t border-slate-200">
-                        <td className="px-4 py-3"><Link to={`/contacts/${contact.id}`} className="font-medium text-blue-600 hover:underline">{contact.name}</Link></td>
+                        <td className="px-4 py-3">
+                            <Link
+                                to={`/contacts/${contact.id}`}
+                                className="font-medium text-blue-600 hover:underline"
+                            >
+                                {contact.name}
+                            </Link>
+                        </td>
                         <td className="px-4 py-3">{contact.email}</td>
                     </tr>
                 ))}
