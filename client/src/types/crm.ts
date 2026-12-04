@@ -4,7 +4,7 @@ export type Company = {
     sector: string;
     address: string;
     notes: string;
-}
+};
 
 export type Contact = {
     id: number;
@@ -14,8 +14,8 @@ export type Contact = {
     phone: string;
     company_id: number;
     notes: string;
-}
+};
 
-export type ContactWithCompany = Contact & {company: Company}
+export type ContactWithCompany = Contact & { company: Company };
 
-export type CompanyWithContacts = Company & { contacts: Contact[] }
+export type CompanyWithContacts = Company & { contacts: Contact[] };

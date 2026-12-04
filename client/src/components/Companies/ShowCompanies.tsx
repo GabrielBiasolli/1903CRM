@@ -1,5 +1,5 @@
-import type { Company } from "../../types/crm"
-import { Link } from "react-router-dom"
+import type { Company } from "../../types/crm";
+import { Link } from "react-router-dom";
 
 export default function ShowCompany(props: { clist: Company[] }) {
     return (
@@ -13,11 +13,18 @@ export default function ShowCompany(props: { clist: Company[] }) {
             <tbody>
                 {props.clist.map((company) => (
                     <tr key={company.id} className="border-t border-slate-200 hover:bg-slate-50">
-                        <td className="px-4 py-3"><Link to={`/companies/${company.id}`} className="font-medium text-blue-600 hover:underline">{company.name}</Link></td>
+                        <td className="px-4 py-3">
+                            <Link
+                                to={`/companies/${company.id}`}
+                                className="font-medium text-blue-600 hover:underline"
+                            >
+                                {company.name}
+                            </Link>
+                        </td>
                         <td className="px-4 py-3">{company.sector}</td>
                     </tr>
                 ))}
             </tbody>
         </table>
-    )
+    );
 }
