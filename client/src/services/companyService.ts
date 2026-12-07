@@ -41,7 +41,7 @@ export async function updateCompanyNotes(id: number, notes: string): Promise<Com
 export async function createCompany(name: string, sector: string): Promise<Company> {
     await delay(MOCK_LATENCY_MS);
     const newCompany: Company = {
-        id: companies.length + 1,
+        id: Math.max(0, ...companies.map((c) => c.id)) + 1,
         name: name,
         sector: sector,
         address: "",

@@ -1,7 +1,7 @@
 import type { Company } from "../../types/crm";
 import { Link } from "react-router-dom";
 
-export default function ShowCompany(props: { clist: Company[] }) {
+export default function ShowCompanies(props: { clist: Company[] }) {
     return (
         <table className="w-full border-collapse overflow-hidden rounded-lg bg-white text-left text-sm shadow-sm">
             <thead className="bg-slate-100 text-slate-600">

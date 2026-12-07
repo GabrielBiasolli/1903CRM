@@ -60,15 +60,12 @@ function assertValidContact(contact: Omit<Contact, "id" | "notes">): void {
     }
 }
 
-export async function createContact(
-    contact: Omit<Contact, "id" | "notes">,
-): Promise<ContactWithCompany> {
+export async function createContact(contact: Omit<Contact, "id">): Promise<ContactWithCompany> {
     await delay(MOCK_LATENCY_MS);
     assertValidContact(contact);
     const newContact: Contact = {
         ...contact,
         id: contactIdCounter,
-        notes: "",
     };
     contacts.push(newContact);
     contactIdCounter++;

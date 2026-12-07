@@ -8,6 +8,7 @@ import Companies from "./pages/Companies";
 import CompanyDetail from "./pages/CompanyDetail";
 import NotFound from "./pages/NotFound";
 import ContactDetail from "./pages/ContactDetail";
+import NewContact from "./components/Contacts/NewContact";
 
 function App() {
     return (
@@ -21,6 +22,7 @@ function App() {
                     <Route path="/tasks" element={<Tasks />} />
                     <Route path="/contacts" element={<Contacts />} />
                     <Route path="/contacts/:id" element={<ContactDetail />} />
+                    <Route path="/contacts/new" element={<NewContact />} />
                     <Route path="/companies" element={<Companies />} />
                     <Route path="/companies/:id" element={<CompanyDetail />} />
                     <Route path="*" element={<NotFound />} />

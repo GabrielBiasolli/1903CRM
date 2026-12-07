@@ -2,7 +2,7 @@ import { listCompanies } from "../services/companyService";
 import type { Company } from "../types/crm";
 import React from "react";
 import NewCompany from "../components/Companies/NewCompany";
-import ShowCompany from "../components/Companies/ShowCompanies";
+import ShowCompanies from "../components/Companies/ShowCompanies";
 
 export default function Companies() {
     const [showForm, setShowform] = React.useState(false);
@@ -31,7 +31,7 @@ export default function Companies() {
                     onCreated={(company) => setCompanies((prev) => [...prev, company])}
                 />
             )}
-            <ShowCompany clist={companies} />
+            <ShowCompanies clist={companies} />
         </div>
     );
 }
