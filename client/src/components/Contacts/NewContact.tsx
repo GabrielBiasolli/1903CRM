@@ -44,7 +44,7 @@ function NewContactForm() {
             const created = await createContact(createdContact);
             navigate(`/contacts/${created.id}`);
         } catch (err) {
-            setError("Error creating contact");
+            setError(err instanceof Error ? err.message : "Error creating contact");
         } finally {
             setSaving(false);
         }
