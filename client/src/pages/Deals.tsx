@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { listDeals } from "../services/dealService";
 import type { DealWithRelations } from "../types/crm";
+import ShowDeals from "../components/Deals/ShowDeals";
 
 export default function Deals() {
     const [deals, setDeals] = useState<DealWithRelations[]>([]);
 
     useEffect(() => {
         async function fetchDeals() {
-            const dealList = await listDeals();
-            setDeals(dealList);
+            try {
+                const dealList = await listDeals();
+                setDeals(dealList);
+            } catch (error) {
+                console.error("Error fetching deals:", error);
+            }
         }
         fetchDeals();
         document.title = "Deals - CRM";
@@ -17,13 +22,8 @@ export default function Deals() {
     return (
         <div className="space-y-2">
             <h1>Deals Page</h1>
-            {deals.map((deal) => (
-                <div key={deal.id} className="border p-2">
-                    <p>
-                        {deal.title} - {deal.company.name} - {deal.value} - {deal.stage}
-                    </p>
-                </div>
-            ))}
+
+            <ShowDeals dlist={deals} />
         </div>
     );
 }
